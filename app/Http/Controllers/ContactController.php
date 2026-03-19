@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\ContactFormMail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -20,6 +21,7 @@ class ContactController extends Controller
 
         $defaultMailer = (string) config('mail.default');
         $contactRecipient = (string) config('mail.contact_to');
+        $fromAddress = (string) config('mail.from.address');
         $smtpUsername = (string) config('mail.mailers.smtp.username');
         $smtpPassword = (string) config('mail.mailers.smtp.password');
         $resendApiKey = (string) config('services.resend.key');
@@ -48,6 +50,22 @@ class ContactController extends Controller
                 ]);
         }
 
+        if ($defaultMailer === 'resend' && ! str_starts_with($resendApiKey, 're_')) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'RESEND_API_KEY tidak valid. Pastikan nilainya dimulai dengan "re_".',
+                ]);
+        }
+
+        if ($defaultMailer === 'resend' && str_ends_with(strtolower($fromAddress), '@gmail.com')) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'MAIL_FROM_ADDRESS untuk Resend tidak boleh Gmail. Gunakan onboarding@resend.dev atau domain yang sudah diverifikasi.',
+                ]);
+        }
+
         if ($contactRecipient === '') {
             return back()
                 ->withInput()
@@ -62,12 +80,18 @@ class ContactController extends Controller
 
             Mail::to($contactRecipient)->send($mailable);
         } catch (Throwable $exception) {
-            report($exception);
+            Log::error('Contact email delivery failed', [
+                'mailer' => $defaultMailer,
+                'from' => $fromAddress,
+                'to' => $contactRecipient,
+                'error_class' => $exception::class,
+                'error_message' => $exception->getMessage(),
+            ]);
 
             return back()
                 ->withInput()
                 ->withErrors([
-                    'contact' => 'Pesan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi.',
+                    'contact' => 'Pesan belum dapat dikirim. Periksa konfigurasi email di server (lihat Function Logs).',
                 ]);
         }
 
