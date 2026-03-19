@@ -80,13 +80,23 @@ class ContactController extends Controller
 
             Mail::to($contactRecipient)->send($mailable);
         } catch (Throwable $exception) {
+            $errorMessage = $exception->getMessage();
+
             Log::error('Contact email delivery failed', [
                 'mailer' => $defaultMailer,
                 'from' => $fromAddress,
                 'to' => $contactRecipient,
                 'error_class' => $exception::class,
-                'error_message' => $exception->getMessage(),
+                'error_message' => $errorMessage,
             ]);
+
+            if ($defaultMailer === 'resend' && str_contains($errorMessage, 'only send testing emails to your own email address')) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'contact' => 'Resend masih mode testing. Verifikasi domain di Resend lalu ganti MAIL_FROM_ADDRESS ke email domain terverifikasi agar bisa kirim ke email tujuan lain.',
+                    ]);
+            }
 
             return back()
                 ->withInput()
