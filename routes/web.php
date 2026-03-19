@@ -7,4 +7,4 @@ Route::get('/', function () {
     return view('company-profile');
 });
 
-Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+// Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
