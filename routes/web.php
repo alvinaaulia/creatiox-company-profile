@@ -8,4 +8,8 @@ Route::get('/', function () {
     return 'ok';
 });
 
+Route::get('/probe-123', function () {
+    return 'probe-123';
+});
+
 // Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
