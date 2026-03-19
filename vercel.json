@@ -19,7 +19,7 @@
     "ASSET_URL": "/",
     "LOG_CHANNEL": "stderr",
     "MAIL_MAILER": "resend",
-    "MAIL_FROM_ADDRESS": "onboarding@resend.dev",
+    "MAIL_FROM_ADDRESS": "no-reply@mail.creatiox.my.id",
     "MAIL_FROM_NAME": "CreatioX IT Indonesia",
     "CONTACT_TO_EMAIL": "creatiox.indonesia@gmail.com",
     "CACHE_STORE": "array",

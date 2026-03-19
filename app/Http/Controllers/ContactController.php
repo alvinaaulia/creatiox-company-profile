@@ -66,11 +66,35 @@ class ContactController extends Controller
                 ]);
         }
 
+        if ($defaultMailer === 'resend' && str_ends_with(strtolower($fromAddress), '@resend.dev')) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'MAIL_FROM_ADDRESS masih testing (resend.dev). Ganti ke email domain terverifikasi, misalnya no-reply@mail.creatiox.my.id.',
+                ]);
+        }
+
+        if (! filter_var($fromAddress, FILTER_VALIDATE_EMAIL)) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'MAIL_FROM_ADDRESS tidak valid. Periksa format email pengirim di server.',
+                ]);
+        }
+
         if ($contactRecipient === '') {
             return back()
                 ->withInput()
                 ->withErrors([
                     'contact' => 'Email tujuan kontak belum diatur. Hubungi admin untuk melengkapi CONTACT_TO_EMAIL.',
+                ]);
+        }
+
+        if (! filter_var($contactRecipient, FILTER_VALIDATE_EMAIL)) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'CONTACT_TO_EMAIL tidak valid. Pastikan formatnya benar, contoh: creatiox.indonesia@gmail.com (tanpa titik sebelum @).',
                 ]);
         }
 
@@ -95,6 +119,21 @@ class ContactController extends Controller
                     ->withInput()
                     ->withErrors([
                         'contact' => 'Resend masih mode testing. Verifikasi domain di Resend lalu ganti MAIL_FROM_ADDRESS ke email domain terverifikasi agar bisa kirim ke email tujuan lain.',
+                    ]);
+            }
+
+            if (
+                $defaultMailer === 'resend'
+                && (
+                    str_contains(strtolower($errorMessage), 'verify a domain')
+                    || str_contains(strtolower($errorMessage), 'from address')
+                    || str_contains(strtolower($errorMessage), 'testing emails')
+                )
+            ) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'contact' => 'Konfigurasi Resend belum cocok. Pastikan MAIL_FROM_ADDRESS menggunakan domain terverifikasi (contoh: no-reply@mail.creatiox.my.id).',
                     ]);
             }
 
