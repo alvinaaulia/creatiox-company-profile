@@ -418,7 +418,7 @@
 
                     <div class="rounded-2xl border border-white/10 bg-black/30 p-10">
                         <h3 class="text-xl font-semibold text-white">Kirim Pesan</h3>
-                        <form action="{{ route('contact.send') }}" method="post" class="mt-6 space-y-4">
+                        <form action="{{ route('contact.send', [], false) }}" method="post" class="mt-6 space-y-4">
                             @csrf
 
                             @if(session('success'))
@@ -439,15 +439,15 @@
 
                             <label class="block text-sm font-medium text-slate-200">
                                 Nama
-                                <input name="name" type="text" placeholder="Nama lengkap" class="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30" />
+                                <input name="name" type="text" value="{{ old('name') }}" placeholder="Nama lengkap" required class="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30" />
                             </label>
                             <label class="block text-sm font-medium text-slate-200">
                                 Email
-                                <input name="email" type="email" placeholder="email@domain.com" class="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30" />
+                                <input name="email" type="email" value="{{ old('email') }}" placeholder="email@domain.com" required class="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30" />
                             </label>
                             <label class="block text-sm font-medium text-slate-200">
                                 Pesan
-                                <textarea name="message" rows="4" placeholder="Ceritakan kebutuhan Anda" class="mt-2 w-full resize-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"></textarea>
+                                <textarea name="message" rows="4" placeholder="Ceritakan kebutuhan Anda" required class="mt-2 w-full resize-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30">{{ old('message') }}</textarea>
                             </label>
                             <button type="submit" class="w-full rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-sky-500/25 transition hover:bg-sky-400">
                                 Kirim Pesan
