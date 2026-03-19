@@ -19,14 +19,16 @@ class ContactController extends Controller
         ]);
 
         $defaultMailer = (string) config('mail.default');
+        $contactRecipient = (string) config('mail.contact_to');
         $smtpUsername = (string) config('mail.mailers.smtp.username');
         $smtpPassword = (string) config('mail.mailers.smtp.password');
+        $resendApiKey = (string) config('services.resend.key');
 
         if (in_array($defaultMailer, ['log', 'array'], true)) {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'contact' => 'Konfigurasi email belum aktif. Hubungi admin untuk mengatur MAIL_MAILER SMTP di server.',
+                    'contact' => 'Konfigurasi email belum aktif. Hubungi admin untuk mengatur MAIL_MAILER di server.',
                 ]);
         }
 
@@ -38,8 +40,16 @@ class ContactController extends Controller
                 ]);
         }
 
+        if ($defaultMailer === 'resend' && $resendApiKey === '') {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'Konfigurasi Resend belum lengkap. Hubungi admin untuk melengkapi RESEND_API_KEY.',
+                ]);
+        }
+
         try {
-            Mail::to('creatiox.indonesia@gmail.com')
+            Mail::to($contactRecipient)
                 ->replyTo($data['email'], $data['name'])
                 ->send(new ContactFormMail($data));
         } catch (Throwable $exception) {
