@@ -18,9 +18,29 @@ class ContactController extends Controller
             'message' => 'required|string|max:2000',
         ]);
 
+        $defaultMailer = (string) config('mail.default');
+        $smtpUsername = (string) config('mail.mailers.smtp.username');
+        $smtpPassword = (string) config('mail.mailers.smtp.password');
+
+        if (in_array($defaultMailer, ['log', 'array'], true)) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'Konfigurasi email belum aktif. Hubungi admin untuk mengatur MAIL_MAILER SMTP di server.',
+                ]);
+        }
+
+        if ($defaultMailer === 'smtp' && ($smtpUsername === '' || $smtpPassword === '')) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'Konfigurasi SMTP belum lengkap. Hubungi admin untuk melengkapi MAIL_USERNAME dan MAIL_PASSWORD.',
+                ]);
+        }
+
         try {
-            Mail::mailer('failover')
-                ->to('creatiox.indonesia@gmail.com')
+            Mail::to('creatiox.indonesia@gmail.com')
+                ->replyTo($data['email'], $data['name'])
                 ->send(new ContactFormMail($data));
         } catch (Throwable $exception) {
             report($exception);
