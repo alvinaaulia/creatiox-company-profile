@@ -48,10 +48,19 @@ class ContactController extends Controller
                 ]);
         }
 
+        if ($contactRecipient === '') {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'contact' => 'Email tujuan kontak belum diatur. Hubungi admin untuk melengkapi CONTACT_TO_EMAIL.',
+                ]);
+        }
+
         try {
-            Mail::to($contactRecipient)
-                ->replyTo($data['email'], $data['name'])
-                ->send(new ContactFormMail($data));
+            $mailable = (new ContactFormMail($data))
+                ->replyTo($data['email'], $data['name']);
+
+            Mail::to($contactRecipient)->send($mailable);
         } catch (Throwable $exception) {
             report($exception);
 
