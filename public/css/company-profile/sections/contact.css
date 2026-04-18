@@ -122,3 +122,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+@media (max-width: 767px) {
+    .company-profile-page .cp-contact__grid {
+        margin-top: 2.2rem;
+        gap: 1.1rem;
+    }
+
+    .company-profile-page .cp-contact__panel {
+        padding: 1.2rem;
+    }
+}

@@ -1,11 +1,17 @@
 .company-profile-page .cp-about {
     position: relative;
     overflow: hidden;
-    background: #050a14;
+    background: #071127;
     padding-top: 4.5rem;
 }
 
+.company-profile-page .cp-about::before {
+    content: none;
+}
+
 .company-profile-page .cp-about-container {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 1.8rem;
@@ -99,6 +105,12 @@
 }
 
 @media (min-width: 768px) {
+    .company-profile-page .cp-about__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1140px) {
     .company-profile-page .cp-about__grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }

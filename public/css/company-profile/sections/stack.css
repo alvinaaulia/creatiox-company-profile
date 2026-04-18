@@ -126,6 +126,29 @@
     }
 }
 
+@media (max-width: 420px) {
+    .company-profile-page .cp-stack-container {
+        margin-top: 2rem;
+        padding: 0.85rem;
+    }
+
+    .company-profile-page .cp-tech-list {
+        min-height: 2.4rem;
+        padding: 0.42rem 0.68rem;
+        gap: 0.45rem;
+    }
+
+    .company-profile-page .cp-tech-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.86rem;
+    }
+
+    .company-profile-page .cp-tech-item {
+        font-size: 0.78rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .company-profile-page .cp-stack-track {
         animation: none;
