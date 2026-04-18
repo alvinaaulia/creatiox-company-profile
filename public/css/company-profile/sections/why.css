@@ -1,11 +1,109 @@
 .company-profile-page .cp-why {
-    background: #050a14;
+    position: relative;
+    overflow: hidden;
+    background-color: #060d1f;
+    background-image: none;
+}
+
+.company-profile-page .cp-why::before {
+    content: none;
+}
+
+.company-profile-page .cp-why .cp-container {
+    position: relative;
+    z-index: 1;
+}
+
+.company-profile-page .cp-why .cp-section__header {
+    max-width: 52rem;
+}
+
+.company-profile-page .cp-why .cp-section__desc {
+    max-width: 44rem;
+    margin-inline: auto;
 }
 
 .company-profile-page .cp-why__grid {
-    margin-top: 3.5rem;
+    margin-top: 2.8rem;
+    gap: 1rem;
 }
 
 .company-profile-page .cp-why__card {
-    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    padding: 1.55rem;
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    background-color: #0a1328;
+    background-image: none;
+    box-shadow:
+        0 20px 34px -30px rgba(14, 165, 233, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.company-profile-page .cp-why__card::before {
+    content: none;
+}
+
+.company-profile-page .cp-why__card::after {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(2, 6, 23, 0.55);
+    color: rgba(186, 230, 253, 0.92);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.company-profile-page .cp-why__card:nth-child(1)::after {
+    content: "01";
+}
+
+.company-profile-page .cp-why__card:nth-child(2)::after {
+    content: "02";
+}
+
+.company-profile-page .cp-why__card:nth-child(3)::after {
+    content: "03";
+}
+
+.company-profile-page .cp-why__card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.company-profile-page .cp-why__card .cp-card__title {
+    padding-right: 2.5rem;
+}
+
+.company-profile-page .cp-why__card .cp-card__text {
+    margin-top: 0.9rem;
+    color: rgba(203, 213, 225, 0.92);
+}
+
+.company-profile-page .cp-why__card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(125, 211, 252, 0.45);
+    box-shadow:
+        0 24px 36px -28px rgba(56, 189, 248, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+    .company-profile-page .cp-why__grid {
+        margin-top: 2.2rem;
+    }
+
+    .company-profile-page .cp-why__card {
+        padding: 1.3rem;
+    }
 }

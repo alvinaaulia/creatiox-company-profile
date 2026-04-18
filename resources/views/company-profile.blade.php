@@ -158,11 +158,12 @@
                 <div class="cp-grid cp-about__grid">
                     <article class="cp-card cp-about__card">
                         <div class="cp-card__heading">
-                            <span class="cp-icon-pill">
+                            <span class="cp-icon-pill cp-event-icon cp-event-icon--company">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
                                     fill="currentColor">
                                     <path
-                                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.166c.969 0 1.371 1.24.588 1.81l-3.37 2.446a1 1 0 00-.364 1.118l1.287 3.966c.3.921-.755 1.688-1.54 1.118l-3.37-2.446a1 1 0 00-1.176 0l-3.37 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.393c-.783-.57-.38-1.81.588-1.81h4.166a1 1 0 00.95-.69l1.286-3.966z" />
+                                        d="M10 3c-5 0-8.27 4.11-9 7 .73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zm0 11a4 4 0 110-8 4 4 0 010 8z" />
+                                    <path d="M10 8a2 2 0 100 4 2 2 0 000-4z" />
                                 </svg>
                             </span>
                             <h3 class="cp-card__title">Visi</h3>
@@ -174,12 +175,11 @@
 
                     <article class="cp-card cp-about__card">
                         <div class="cp-card__heading">
-                            <span class="cp-icon-pill">
+                            <span class="cp-icon-pill cp-event-icon cp-event-icon--landing">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
                                     fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3a1 1 0 00.293.707l2 2a1 1 0 001.414-1.414L11 9.586V7z"
-                                        clip-rule="evenodd" />
+                                    <path
+                                        d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" />
                                 </svg>
                             </span>
                             <h3 class="cp-card__title">Misi</h3>
@@ -193,12 +193,11 @@
 
                     <article class="cp-card cp-about__card">
                         <div class="cp-card__heading">
-                            <span class="cp-icon-pill">
+                            <span class="cp-icon-pill cp-event-icon cp-event-icon--portfolio">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
                                     fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                        d="M10 2a8 8 0 100 16 8 8 0 000-16zm1.168 11.684a1 1 0 01-1.366.366l-3-1.714a1 1 0 01.999-1.732l2.25 1.286 4.25-7.5A1 1 0 0116.5 6.5l-5.332 7.184z"
-                                        clip-rule="evenodd" />
+                                    <path
+                                        d="M4 5a2 2 0 012-2h3a1 1 0 010 2H6v3h3a1 1 0 010 2H6v3h3a1 1 0 110 2H6a2 2 0 01-2-2V5zm11 1a1 1 0 011.414 0l2 2a1 1 0 010 1.414l-2 2a1 1 0 11-1.414-1.414L15.586 10H11a1 1 0 110-2h4.586l-1.587-1.586A1 1 0 0115 6zm0 8a1 1 0 011.414 0l2 2a1 1 0 010 1.414l-2 2a1 1 0 11-1.414-1.414L15.586 18H11a1 1 0 110-2h4.586l-1.587-1.586A1 1 0 0115 14z" />
                                 </svg>
                             </span>
                             <h3 class="cp-card__title">Cara Kerja</h3>
@@ -316,12 +315,11 @@
                 <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
                     data-package="landing" aria-expanded="false">
                     <div class="cp-card__heading">
-                        <span class="cp-icon-pill">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                        <span class="cp-icon-pill cp-event-icon cp-event-icon--landing">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                 fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M4 3.5A1.5 1.5 0 015.5 2h7A1.5 1.5 0 0114 3.5v13A1.5 1.5 0 0112.5 18h-7A1.5 1.5 0 014 16.5v-13zM6 4v4h4V4H6zm0 6v8h8v-8H6z"
-                                    clip-rule="evenodd" />
+                                <path
+                                    d="M14.2 3.6a1 1 0 01.9-.28 8.7 8.7 0 016.58 6.58 1 1 0 01-.28.9l-4.04 4.04a4.5 4.5 0 01-6.36 0L9.16 13l-.92.92a1 1 0 00-.25.43l-.55 2.18a2 2 0 01-1.46 1.46l-2.18.55a1 1 0 01-1.22-1.22l.55-2.18a2 2 0 011.46-1.46l2.18-.55a1 1 0 00.43-.25l.92-.92-1.84-1.84a4.5 4.5 0 010-6.36L14.2 3.6zM16 8a1 1 0 100 2 1 1 0 000-2z" />
                             </svg>
                         </span>
                         <h3 class="cp-card__title">Landing Page Simple</h3>
@@ -334,12 +332,11 @@
                 <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
                     data-package="company" aria-expanded="false">
                     <div class="cp-card__heading">
-                        <span class="cp-icon-pill">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                        <span class="cp-icon-pill cp-event-icon cp-event-icon--company">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                 fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M3 5.5A1.5 1.5 0 014.5 4h11A1.5 1.5 0 0117 5.5v12A1.5 1.5 0 0115.5 19h-11A1.5 1.5 0 013 17.5v-12zM7 7a1 1 0 011-1h4a1 1 0 011 1v1H7V7zm0 3h6v1H7V10zm0 3h6v1H7v-1z"
-                                    clip-rule="evenodd" />
+                                <path
+                                    d="M4 4a2 2 0 012-2h6a2 2 0 012 2v16h3a1 1 0 110 2H3a1 1 0 110-2h1V4zm2 0v16h6V4H6zm2 3a1 1 0 100 2h2a1 1 0 100-2H8zm0 4a1 1 0 100 2h2a1 1 0 100-2H8zm0 4a1 1 0 100 2h2a1 1 0 100-2H8zm8-7h2a2 2 0 012 2v10h1a1 1 0 110 2h-7a1 1 0 110-2h1V10a2 2 0 012-2zm0 12h2V10h-2v10z" />
                             </svg>
                         </span>
                         <h3 class="cp-card__title">Company Profile Mini</h3>
@@ -353,12 +350,11 @@
                 <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
                     data-package="portfolio" aria-expanded="false">
                     <div class="cp-card__heading">
-                        <span class="cp-icon-pill">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                        <span class="cp-icon-pill cp-event-icon cp-event-icon--portfolio">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                 fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M4 4a1 1 0 011-1h10a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4zm2 2h8v2H6V6zm0 4h8v2H6v-2z"
-                                    clip-rule="evenodd" />
+                                <path
+                                    d="M7 4a3 3 0 00-3 3v11a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm0 2h10a1 1 0 011 1v2H6V7a1 1 0 011-1zm-1 5h12v7a1 1 0 01-1 1H7a1 1 0 01-1-1v-7zm3 2a1 1 0 100 2h6a1 1 0 100-2H9z" />
                             </svg>
                         </span>
                         <h3 class="cp-card__title">Portfolio Mini</h3>
@@ -372,12 +368,11 @@
                 <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
                     data-package="catalog" aria-expanded="false">
                     <div class="cp-card__heading">
-                        <span class="cp-icon-pill">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                        <span class="cp-icon-pill cp-event-icon cp-event-icon--catalog">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                 fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M5 7a1 1 0 011-1h8a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V7zm2 0v1a3 3 0 006 0V7H7z"
-                                    clip-rule="evenodd" />
+                                <path
+                                    d="M7 5a3 3 0 00-3 3v9a3 3 0 003 3h10a3 3 0 003-3V8a3 3 0 00-3-3h-1.17A3 3 0 0013 3h-2a3 3 0 00-2.83 2H7zm3.17 0h3.66A1 1 0 0013 5h-2a1 1 0 00-.83 0zM6 10h12v7a1 1 0 01-1 1H7a1 1 0 01-1-1v-7zm4 2a1 1 0 100 2h4a1 1 0 100-2h-4z" />
                             </svg>
                         </span>
                         <h3 class="cp-card__title">Katalog Produk Simple</h3>
