@@ -1,0 +1,124 @@
+.company-profile-page .cp-home {
+    position: relative;
+    overflow: hidden;
+    background-color: #01030a;
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+}
+
+.company-profile-page .cp-home__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.company-profile-page .cp-home__layer--gradient {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(99, 102, 241, 0.1), transparent);
+    opacity: 0.7;
+}
+
+.company-profile-page .cp-home__layer--radial {
+    background: radial-gradient(circle at top, rgba(59, 130, 246, 0.35), transparent 55%);
+    opacity: 0.8;
+}
+
+.company-profile-page .cp-home__layer--glow {
+    top: -5rem;
+    left: 50%;
+    width: 30rem;
+    height: 30rem;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    filter: blur(64px);
+}
+
+.company-profile-page .cp-home__container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.company-profile-page .cp-home__content {
+    width: min(100%, 48rem);
+}
+
+.company-profile-page .cp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid rgb(218, 218, 218);
+    background: rgba(0, 0, 0, 0.45);
+    padding: 0.35rem 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.company-profile-page .cp-home__title {
+    margin-top: 2rem;
+    color: #ffffff;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.company-profile-page .cp-home__title-highlight {
+    color: #7dd3fc;
+}
+
+.company-profile-page .cp-home__title-line {
+    display: block;
+}
+
+.company-profile-page .cp-home__title-underline {
+    text-decoration: underline;
+    text-decoration-color: rgba(125, 211, 252, 0.7);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 4px;
+}
+
+.company-profile-page .cp-home__subtitle {
+    max-width: 45rem;
+    margin: 1.5rem auto 0;
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.company-profile-page .cp-home__actions {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .company-profile-page .cp-home {
+        padding-top: 8rem;
+    }
+
+    .company-profile-page .cp-home__title {
+        font-size: 3rem;
+    }
+
+    .company-profile-page .cp-home__subtitle {
+        font-size: 1.125rem;
+    }
+
+    .company-profile-page .cp-home__actions {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 1024px) {
+    .company-profile-page .cp-home__title {
+        font-size: 3.75rem;
+    }
+}

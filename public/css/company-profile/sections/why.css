@@ -1,0 +1,11 @@
+.company-profile-page .cp-why {
+    background: #050a14;
+}
+
+.company-profile-page .cp-why__grid {
+    margin-top: 3.5rem;
+}
+
+.company-profile-page .cp-why__card {
+    padding: 2rem;
+}

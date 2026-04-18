@@ -1,0 +1,39 @@
+.company-profile-page .cp-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.8);
+    padding-block: 2rem;
+}
+
+.company-profile-page .cp-footer__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.company-profile-page .cp-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.company-profile-page .cp-footer__links a {
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.company-profile-page .cp-footer__links a:hover {
+    color: #ffffff;
+}
+
+@media (min-width: 640px) {
+    .company-profile-page .cp-footer__content {
+        flex-direction: row;
+        text-align: left;
+    }
+}

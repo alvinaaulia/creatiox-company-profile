@@ -1,0 +1,25 @@
+.company-profile-page .cp-services {
+    background: #071127;
+}
+
+.company-profile-page .cp-services__grid {
+    margin-top: 3.5rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.company-profile-page .cp-services__card {
+    padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .company-profile-page .cp-services__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .company-profile-page .cp-services__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
