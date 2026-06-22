@@ -9,7 +9,7 @@
                 <a href="#home" class="hover:text-sky-200">Home</a>
                 <a href="#tentang-kami" class="hover:text-sky-200">Tentang Kami</a>
                 <a href="#layanan" class="hover:text-sky-200">Layanan</a>
-                <a href="#event" class="hover:text-sky-200">Event</a>
+                <a href="#event" class="hover:text-sky-200">Testimoni</a>
                 <a href="#kontak" class="hover:text-sky-200">Kontak</a>
             </nav>
 
@@ -30,7 +30,7 @@
                 <a href="#home" class="text-sm font-medium text-white hover:text-sky-200">Home</a>
                 <a href="#tentang-kami" class="text-sm font-medium text-white hover:text-sky-200">Tentang Kami</a>
                 <a href="#layanan" class="text-sm font-medium text-white hover:text-sky-200">Layanan</a>
-                <a href="#event" class="text-sm font-medium text-white hover:text-sky-200">Event</a>
+                <a href="#event" class="text-sm font-medium text-white hover:text-sky-200">Testimoni</a>
                 <a href="#kontak" class="text-sm font-medium text-white hover:text-sky-200">Kontak</a>
             </div>
         </div>

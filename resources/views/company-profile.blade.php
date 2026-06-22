@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'CreatioX IT Indonesia')@push('style')
-<link rel="stylesheet" href="{{ asset('css/company-profile/company-profile.css') }}">
+<link rel="stylesheet" href="{{ asset('css/company-profile/company-profile.css') }}?v={{ filemtime(public_path('css/company-profile/company-profile.css')) }}">
 @endpush
 
 @section('main')
@@ -159,11 +159,11 @@
                     <article class="cp-card cp-about__card">
                         <div class="cp-card__heading">
                             <span class="cp-icon-pill cp-event-icon cp-event-icon--company">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                                <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                     fill="currentColor">
                                     <path
-                                        d="M10 3c-5 0-8.27 4.11-9 7 .73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zm0 11a4 4 0 110-8 4 4 0 010 8z" />
-                                    <path d="M10 8a2 2 0 100 4 2 2 0 000-4z" />
+                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.7 6.3l-1.55 5.42a1 1 0 01-.68.68L8.05 15.95a.75.75 0 01-.92-.92l1.55-5.42a1 1 0 01.68-.68l5.42-1.55a.75.75 0 01.92.92z" />
+                                    <path d="M11.88 10.12l-1.35.39-.39 1.35 1.35-.39.39-1.35z" />
                                 </svg>
                             </span>
                             <h3 class="cp-card__title">Visi</h3>
@@ -176,10 +176,10 @@
                     <article class="cp-card cp-about__card">
                         <div class="cp-card__heading">
                             <span class="cp-icon-pill cp-event-icon cp-event-icon--landing">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 20 20"
+                                <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
                                     fill="currentColor">
                                     <path
-                                        d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" />
+                                        d="M6 3a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8.83a2 2 0 00-.59-1.42l-3.82-3.82A2 2 0 0014.17 3H6zm7 2.5V9a1 1 0 001 1h3.5v9H6V5h7v.5zm3.09 9.21a1 1 0 00-1.42-1.42L11 16.96l-1.67-1.67a1 1 0 00-1.42 1.42l2.38 2.38a1 1 0 001.42 0l4.38-4.38z" />
                                 </svg>
                             </span>
                             <h3 class="cp-card__title">Misi</h3>
@@ -301,106 +301,120 @@
         </div>
     </section>
 
-    <section id="event" class="cp-section cp-event">
+    <section id="event" class="cp-section cp-event cp-testimonials">
         <div class="cp-container">
-            <div class="cp-section__header">
-                <h2 class="cp-section__title">Event Spesial: 3 Website Gratis + 3 Diskon 50%</h2>
-                <p class="cp-section__desc">
-                    Kami membagikan 3 paket website gratis untuk usaha kecil dan kreator pilihan, serta 3 potongan 50%
-                    bagi pemenang pilihan lainnya. Cari paket yang paling cocok untuk kebutuhan bisnis Anda.
-                </p>
-            </div>
-
-            <div class="cp-event__grid">
-                <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
-                    data-package="landing" aria-expanded="false">
-                    <div class="cp-card__heading">
-                        <span class="cp-icon-pill cp-event-icon cp-event-icon--landing">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M14.2 3.6a1 1 0 01.9-.28 8.7 8.7 0 016.58 6.58 1 1 0 01-.28.9l-4.04 4.04a4.5 4.5 0 01-6.36 0L9.16 13l-.92.92a1 1 0 00-.25.43l-.55 2.18a2 2 0 01-1.46 1.46l-2.18.55a1 1 0 01-1.22-1.22l.55-2.18a2 2 0 011.46-1.46l2.18-.55a1 1 0 00.43-.25l.92-.92-1.84-1.84a4.5 4.5 0 010-6.36L14.2 3.6zM16 8a1 1 0 100 2 1 1 0 000-2z" />
-                            </svg>
-                        </span>
-                        <h3 class="cp-card__title">Landing Page Simple</h3>
-                    </div>
-                    <p class="cp-card__text">
-                        Cocok untuk UMKM, usaha rumahan, atau promosi satu produk/jasa dengan cepat dan profesional.
+            <div class="cp-testimonials__header">
+                <div class="cp-section__header">
+                    <h2 class="cp-section__title">Testimoni</h2>
+                    <p class="cp-section__desc">
+                        Cerita dan penilaian dari mereka yang sudah bekerja bersama kami.
                     </p>
-                </article>
-
-                <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
-                    data-package="company" aria-expanded="false">
-                    <div class="cp-card__heading">
-                        <span class="cp-icon-pill cp-event-icon cp-event-icon--company">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M4 4a2 2 0 012-2h6a2 2 0 012 2v16h3a1 1 0 110 2H3a1 1 0 110-2h1V4zm2 0v16h6V4H6zm2 3a1 1 0 100 2h2a1 1 0 100-2H8zm0 4a1 1 0 100 2h2a1 1 0 100-2H8zm0 4a1 1 0 100 2h2a1 1 0 100-2H8zm8-7h2a2 2 0 012 2v10h1a1 1 0 110 2h-7a1 1 0 110-2h1V10a2 2 0 012-2zm0 12h2V10h-2v10z" />
-                            </svg>
-                        </span>
-                        <h3 class="cp-card__title">Company Profile Mini</h3>
-                    </div>
-                    <p class="cp-card__text">
-                        Ideal untuk bisnis kecil, toko offline, atau freelancer yang ingin menunjukkan identitas dan
-                        layanan secara profesional.
-                    </p>
-                </article>
-
-                <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
-                    data-package="portfolio" aria-expanded="false">
-                    <div class="cp-card__heading">
-                        <span class="cp-icon-pill cp-event-icon cp-event-icon--portfolio">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M7 4a3 3 0 00-3 3v11a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm0 2h10a1 1 0 011 1v2H6V7a1 1 0 011-1zm-1 5h12v7a1 1 0 01-1 1H7a1 1 0 01-1-1v-7zm3 2a1 1 0 100 2h6a1 1 0 100-2H9z" />
-                            </svg>
-                        </span>
-                        <h3 class="cp-card__title">Portfolio Mini</h3>
-                    </div>
-                    <p class="cp-card__text">
-                        Solusi ringkas untuk freelance, desainer, developer, atau fotografer yang ingin memamerkan
-                        karya.
-                    </p>
-                </article>
-
-                <article class="cp-card cp-event__card event-card" role="button" tabindex="0"
-                    data-package="catalog" aria-expanded="false">
-                    <div class="cp-card__heading">
-                        <span class="cp-icon-pill cp-event-icon cp-event-icon--catalog">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="cp-icon-pill__icon" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M7 5a3 3 0 00-3 3v9a3 3 0 003 3h10a3 3 0 003-3V8a3 3 0 00-3-3h-1.17A3 3 0 0013 3h-2a3 3 0 00-2.83 2H7zm3.17 0h3.66A1 1 0 0013 5h-2a1 1 0 00-.83 0zM6 10h12v7a1 1 0 01-1 1H7a1 1 0 01-1-1v-7zm4 2a1 1 0 100 2h4a1 1 0 100-2h-4z" />
-                            </svg>
-                        </span>
-                        <h3 class="cp-card__title">Katalog Produk Simple</h3>
-                    </div>
-                    <p class="cp-card__text">
-                        Pilihan tepat untuk toko kecil, reseller, atau distributor untuk menampilkan produk dengan rapi.
-                    </p>
-                </article>
-            </div>
-
-            <div id="event-detail" class="cp-event__detail" aria-live="polite">
-                <div class="cp-card cp-event__detail-card">
-                    <div class="cp-event__detail-header">
-                        <div>
-                            <h3 id="event-detail-title" class="cp-event__detail-title"></h3>
-                            <p id="event-detail-desc" class="cp-event__detail-desc"></p>
-                        </div>
-                        {{-- <button id="event-detail-close" class="cp-event__detail-close">Tutup</button> --}}
-                    </div>
-
-                    <div id="event-detail-content" class="cp-event__detail-content"></div>
                 </div>
+
+                <button type="button" class="cp-btn cp-btn--primary" id="review-modal-open">
+                    Berikan review anda
+                </button>
             </div>
 
-            <div class="cp-event__cta">
-                <a href="#kontak" class="cp-btn cp-btn--primary">
-                    Daftar Sekarang
-                </a>
+            @if (session('review_success'))
+                <div class="cp-alert cp-alert--success cp-review-alert">
+                    {{ session('review_success') }}
+                </div>
+            @endif
+
+            <div class="cp-event__grid cp-testimonials__grid" id="testimonial-list" aria-live="polite">
+                @forelse ($testimonials as $testimonial)
+                    <article class="cp-card cp-event__card cp-testimonial-card">
+                        <div class="cp-testimonial-card__top">
+                            <span class="cp-testimonial-card__quote">&ldquo;</span>
+                            <span class="cp-testimonial-card__rating" aria-label="Rating {{ $testimonial->rating }} dari 5">
+                                @for ($star = 1; $star <= 5; $star++)
+                                    {{ $star <= $testimonial->rating ? '★' : '☆' }}
+                                @endfor
+                            </span>
+                        </div>
+                        <p class="cp-card__text">{{ $testimonial->comment }}</p>
+                        <div class="cp-testimonial-card__author">
+                            <span>{{ $testimonial->name }}</span>
+                            <small>{{ $testimonial->role ?: 'Review Pengunjung' }}</small>
+                        </div>
+                    </article>
+                @empty
+                    <article class="cp-card cp-event__card cp-testimonial-card cp-testimonial-card--empty">
+                        <div class="cp-testimonial-card__top">
+                            <span class="cp-testimonial-card__quote">&ldquo;</span>
+                            <span class="cp-testimonial-card__rating" aria-label="Belum ada rating">☆☆☆☆☆</span>
+                        </div>
+                        <p class="cp-card__text">
+                            Belum ada testimoni. Jadilah yang pertama membagikan pengalaman anda bersama CreatioX.
+                        </p>
+                        <div class="cp-testimonial-card__author">
+                            <span>CreatioX IT Indonesia</span>
+                            <small>Menunggu review</small>
+                        </div>
+                    </article>
+                @endforelse
+            </div>
+
+        </div>
+
+        <div class="cp-review-modal {{ $errors->review->any() ? 'open' : '' }}" id="review-modal"
+            aria-hidden="{{ $errors->review->any() ? 'false' : 'true' }}">
+            <div class="cp-review-modal__backdrop" data-review-close></div>
+            <div class="cp-review-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+                <div class="cp-review-modal__header">
+                    <div>
+                        <p class="cp-review-modal__eyebrow">Review</p>
+                        <h3 id="review-modal-title" class="cp-review-modal__title">Berikan review anda</h3>
+                    </div>
+                    <button type="button" class="cp-review-modal__close" aria-label="Tutup modal" data-review-close>
+                        &times;
+                    </button>
+                </div>
+
+                <form class="cp-review-form" id="review-form" action="{{ route('testimonials.store', [], false) }}"
+                    method="post">
+                    @csrf
+
+                    @if ($errors->review->any())
+                        <div class="cp-alert cp-alert--error">
+                            <ul>
+                                @foreach ($errors->review->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <label class="cp-field">
+                        <span class="cp-field__label">Nama</span>
+                        <input type="text" name="review_name" value="{{ old('review_name') }}"
+                            class="cp-field__input" placeholder="Nama anda" required>
+                    </label>
+
+                    <fieldset class="cp-rating-field">
+                        <legend>Rating</legend>
+                        <div class="cp-rating-options">
+                            @for ($rating = 1; $rating <= 5; $rating++)
+                                <label>
+                                    <input type="radio" name="review_rating" value="{{ $rating }}"
+                                        {{ (int) old('review_rating', 5) === $rating ? 'checked' : '' }}>
+                                    <span>{{ $rating }}</span>
+                                </label>
+                            @endfor
+                        </div>
+                    </fieldset>
+
+                    <label class="cp-field">
+                        <span class="cp-field__label">Komentar</span>
+                        <textarea name="review_comment" rows="4" class="cp-field__input cp-field__input--textarea"
+                            placeholder="Bagikan pengalaman anda" required>{{ old('review_comment') }}</textarea>
+                    </label>
+
+                    <button type="submit" class="cp-btn cp-btn--primary cp-btn--full">
+                        Kirim Review
+                    </button>
+                </form>
             </div>
         </div>
     </section>
@@ -500,166 +514,131 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-                const eventCards = document.querySelectorAll('.event-card');
-                const detailPanel = document.getElementById('event-detail');
-                const detailTitle = document.getElementById('event-detail-title');
-                const detailDesc = document.getElementById('event-detail-desc');
-                const detailContent = document.getElementById('event-detail-content');
-                const detailClose = document.getElementById('event-detail-close');
+        const modal = document.getElementById('review-modal');
+        const openModalButton = document.getElementById('review-modal-open');
+        const reviewForm = document.getElementById('review-form');
+        const closeButtons = document.querySelectorAll('[data-review-close]');
 
-                if (!detailPanel || !detailTitle || !detailDesc || !detailContent) {
-                    return;
-                }
+        if (!modal || !openModalButton || !reviewForm) {
+            return;
+        }
 
-                const eventDetails = {
-                    landing: {
-                        title: 'Landing Page Simple',
-                        desc: 'Sebuah website satu halaman yang fokus pada konversi dan brand visibility.',
-                        content: `
-                        <ul class="cp-event-detail-list">
-                            <li>Satu halaman (single-page) yang responsif</li>
-                            <li>Hero section yang kuat + CTA</li>
-                            <li>Tentang singkat + keunggulan</li>
-                            <li>Bagian layanan/produk</li>
-                            <li>Kontak / WhatsApp + tombol aksi</li>
-                        </ul>
-                    `,
-                    },
-                    company: {
-                        title: 'Company Profile Mini',
-                        desc: 'Website profil perusahaan dengan struktur halaman yang jelas untuk membangun kepercayaan.',
-                        content: `
-                        <ul class="cp-event-detail-list">
-                            <li>Halaman Home</li>
-                            <li>Halaman Tentang Kami</li>
-                            <li>Halaman Layanan</li>
-                            <li>Halaman Kontak</li>
-                        </ul>
-                    `,
-                    },
-                    portfolio: {
-                        title: 'Paket Portfolio Mini',
-                        desc: 'Foundation portfolio untuk menampilkan karya terbaik dan memudahkan calon klien menghubungi.',
-                        content: `
-                        <ul class="cp-event-detail-list">
-                            <li>Halaman Home</li>
-                            <li>Halaman About</li>
-                            <li>Halaman Portfolio</li>
-                            <li>Halaman Contact</li>
-                        </ul>
-                    `,
-                    },
-                    catalog: {
-                        title: 'Katalog Produk Simple',
-                        desc: 'Katalog produk ringan untuk memperkenalkan produk dan memudahkan pembeli menghubungi Anda.',
-                        content: `
-                        <ul class="cp-event-detail-list">
-                            <li>Halaman Home</li>
-                            <li>Halaman Produk</li>
-                            <li>Halaman Tentang Kami</li>
-                            <li>Halaman Kontak</li>
-                        </ul>
-                    `,
-                    },
-                };
+        const reviewAlert = document.querySelector('.cp-review-alert');
 
-                let closeTimeout = null;
+        if (reviewAlert) {
+            setTimeout(() => {
+                reviewAlert.classList.add('is-hiding');
+                reviewAlert.addEventListener('transitionend', () => reviewAlert.remove(), { once: true });
+            }, 5000);
+        }
 
-                const cancelClose = () => {
-                    if (closeTimeout) {
-                        clearTimeout(closeTimeout);
-                        closeTimeout = null;
-                    }
-                };
+        openModalButton.addEventListener('click', () => {
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('cp-modal-open');
+            reviewForm.elements.review_name.focus();
+        });
 
-                const scheduleClose = () => {
-                    cancelClose();
-                    closeTimeout = setTimeout(() => {
-                        closeEventDetail();
-                    }, 250);
-                };
+        closeButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('cp-modal-open');
+            });
+        });
 
-                const closeEventDetail = () => {
-                    detailPanel.classList.remove('open');
-                    eventCards.forEach((card) => card.setAttribute('aria-expanded', 'false'));
-                };
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('cp-modal-open');
+            }
+        });
 
-                const openEventDetail = (key, {
-                    scroll = true
-                } = {}) => {
-                    const detail = eventDetails[key];
-                    if (!detail) return;
+        if (modal.classList.contains('open')) {
+            document.body.classList.add('cp-modal-open');
+        }
 
-                    cancelClose();
+        return;
 
-                    detailTitle.textContent = detail.title;
-                    detailDesc.textContent = detail.desc;
-                    detailContent.innerHTML = detail.content;
+        const escapeHtml = (value) => String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
 
-                    detailPanel.classList.add('open');
+        const renderStars = (rating) => {
+            const safeRating = Math.max(1, Math.min(5, Number(rating) || 1));
+            return Array.from({ length: 5 }, (_, index) => index < safeRating ? '★' : '☆').join('');
+        };
 
-                    eventCards.forEach((card) => {
-                        card.setAttribute('aria-expanded', card.dataset.package === key ? 'true' : 'false');
-                    });
+        const renderTestimonials = () => {
+            const testimonials = [...userTestimonials, ...defaultTestimonials];
 
-                    if (scroll) {
-                        detailPanel.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                };
+            testimonialList.innerHTML = testimonials.map((testimonial) => `
+                <article class="cp-card cp-event__card cp-testimonial-card">
+                    <div class="cp-testimonial-card__top">
+                        <span class="cp-testimonial-card__quote">“</span>
+                        <span class="cp-testimonial-card__rating" aria-label="Rating ${testimonial.rating} dari 5">
+                            ${renderStars(testimonial.rating)}
+                        </span>
+                    </div>
+                    <p class="cp-card__text">${escapeHtml(testimonial.comment)}</p>
+                    <div class="cp-testimonial-card__author">
+                        <span>${escapeHtml(testimonial.name)}</span>
+                        <small>${escapeHtml(testimonial.role || 'Review Pengunjung')}</small>
+                    </div>
+                </article>
+            `).join('');
+        };
 
-                eventCards.forEach((card) => {
-                    const handleOpen = (opts = {}) => openEventDetail(card.dataset.package, opts);
-                    const handleClose = scheduleClose;
+        const openModal = () => {
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('cp-modal-open');
+            reviewForm.elements.name.focus();
+        };
 
-                    card.addEventListener('mouseenter', () => handleOpen({
-                        scroll: false
-                    }));
-                    card.addEventListener('mouseleave', handleClose);
+        const closeModal = () => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('cp-modal-open');
+        };
 
-                    card.addEventListener('click', () => handleOpen({
-                        scroll: true
-                    }));
-                    card.addEventListener('keydown', (event) => {
-                            start ' });
-                        }
-                    };
+        openModalButton.addEventListener('click', openModal);
+        closeButtons.forEach((button) => button.addEventListener('click', closeModal));
 
-                    eventCards.forEach((card) => {
-                        const handleOpen = (opts = {}) => openEventDetail(card.dataset.package, opts);
-                        const handleClose = scheduleClose;
+        reviewForm.addEventListener('submit', (event) => {
+            event.preventDefault();
 
-                        card.addEventListener('mouseenter', () => handleOpen({
-                            scroll: false
-                        }));
-                        card.addEventListener('mouseleave', handleClose);
+            const formData = new FormData(reviewForm);
+            const testimonial = {
+                name: formData.get('name').toString().trim(),
+                role: 'Review Pengunjung',
+                rating: Number(formData.get('rating')),
+                comment: formData.get('comment').toString().trim(),
+            };
 
-                        // keyboard + click accessibility
-                        card.addEventListener('click', () => handleOpen({
-                            scroll: true
-                        }));
-                        card.addEventListener('keypress', (event) => {
-                            if (event.key === 'Enter' || event.key === ' ') {
-                                event.preventDefault();
-                                handleOpen({
-                                    scroll: true
-                                });
-                            }
-                        });
-                    });
+            if (!testimonial.name || !testimonial.comment) {
+                return;
+            }
 
-                    detailPanel.addEventListener('mouseenter', cancelClose);
-                    detailPanel.addEventListener('mouseleave', scheduleClose);
+            userTestimonials = [testimonial, ...userTestimonials];
+            saveStoredTestimonials(userTestimonials);
+            renderTestimonials();
+            reviewForm.reset();
+            reviewForm.querySelector('input[name="rating"][value="5"]').checked = true;
+            closeModal();
+        });
 
-                    detailClose?.addEventListener('click', closeEventDetail);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
 
-                    document.addEventListener('keydown', (event) => {
-                        if (event.key === 'Escape') {
-                            closeEventDetail();
-                        }
-                    });
-                });
+        renderTestimonials();
+    });
 </script>
 @endpush

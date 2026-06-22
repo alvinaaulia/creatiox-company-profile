@@ -7,3 +7,136 @@
 @import url("./sections/event.css");
 @import url("./sections/contact.css");
 @import url("./sections/footer.css");
+
+.company-profile-page .cp-about__card {
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    padding: 1.45rem;
+    border: 1px solid rgba(125, 211, 252, 0.2);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, rgba(8, 16, 36, 0.92), rgba(4, 10, 24, 0.78));
+    box-shadow:
+        0 12px 20px -20px rgba(14, 165, 233, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.company-profile-page .cp-about__card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.85), rgba(34, 211, 238, 0.38));
+    opacity: 0.8;
+}
+
+.company-profile-page .cp-about__card:hover {
+    border-color: rgba(125, 211, 252, 0.45);
+    box-shadow:
+        0 14px 22px -18px rgba(56, 189, 248, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transform: translateY(-3px);
+}
+
+.company-profile-page .cp-about__card .cp-card__heading {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.company-profile-page .cp-about__card .cp-card__title {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    color: #ffffff;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 0.85rem;
+    background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.12) 48%, rgba(20, 184, 166, 0.16)),
+        rgba(2, 6, 23, 0.18);
+    line-height: 1.45;
+    order: 1;
+}
+
+.company-profile-page .cp-about__card .cp-card__text,
+.company-profile-page .cp-about__card .cp-feature-list__item {
+    color: rgba(203, 213, 225, 0.92);
+    line-height: 1.65;
+}
+
+.company-profile-page .cp-about__card .cp-card__text {
+    margin-top: 0.85rem;
+}
+
+.company-profile-page .cp-about__card .cp-event-icon {
+    display: none;
+}
+
+.company-profile-page .cp-about__card .cp-event-icon--landing {
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(17, 94, 89, 0.2));
+    color: #99f6e4;
+    border-color: rgba(94, 234, 212, 0.45);
+}
+
+.company-profile-page .cp-about__card .cp-event-icon--company {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(30, 64, 175, 0.2));
+    color: #bfdbfe;
+    border-color: rgba(147, 197, 253, 0.45);
+}
+
+.company-profile-page .cp-about__card .cp-event-icon--portfolio {
+    background: linear-gradient(145deg, rgba(91, 33, 182, 0.38), rgba(76, 29, 149, 0.2));
+    color: #ddd6fe;
+    border-color: rgba(196, 181, 253, 0.45);
+}
+
+.company-profile-page .cp-about__card:hover .cp-event-icon {
+    display: none;
+}
+
+.company-profile-page .cp-about__card .cp-event-icon .cp-icon-pill__icon {
+    width: 1.33rem;
+    height: 1.33rem;
+}
+
+.company-profile-page .cp-about__card .cp-feature-list {
+    counter-reset: about-list;
+    gap: 0.75rem;
+    margin-top: 0.95rem;
+}
+
+.company-profile-page .cp-about__card .cp-feature-list__item {
+    counter-increment: about-list;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.72rem;
+    padding-bottom: 0;
+}
+
+.company-profile-page .cp-about__card .cp-feature-list__item::before {
+    content: counter(about-list, decimal-leading-zero);
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 999px;
+    background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.14)),
+        rgba(2, 6, 23, 0.18);
+    color: rgba(186, 230, 253, 0.9);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.company-profile-page .cp-about__card .cp-feature-list__item .cp-dot {
+    display: none;
+}
