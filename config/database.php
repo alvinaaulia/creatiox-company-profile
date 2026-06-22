@@ -86,9 +86,31 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DATABASE_URL_UNPOOLED')
-                ?? env('DATABASE_URL')
-                ?? env('DB_URL'),
+            'url' => (static function (): ?string {
+                $url = env('DATABASE_URL_UNPOOLED')
+                    ?? env('DATABASE_URL')
+                    ?? env('DB_URL');
+
+                if (! is_string($url) || $url === '') {
+                    return $url;
+                }
+
+                $host = parse_url($url, PHP_URL_HOST);
+
+                if (
+                    is_string($host)
+                    && str_ends_with($host, '.neon.tech')
+                    && ! str_contains($host, '-pooler.')
+                    && ! str_contains($url, 'options=endpoint')
+                ) {
+                    $endpoint = explode('.', $host, 2)[0];
+                    $separator = str_contains($url, '?') ? '&' : '?';
+
+                    return $url.$separator.'options=endpoint%3D'.$endpoint;
+                }
+
+                return $url;
+            })(),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
