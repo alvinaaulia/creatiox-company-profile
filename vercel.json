@@ -8,12 +8,7 @@
   },
   "routes": [
     {
-      "src": "/(css|images|build)/(.*)",
-      "dest": "/public/$1/$2"
-    },
-    {
-      "src": "/(favicon\\.ico|robots\\.txt)",
-      "dest": "/public/$1"
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
